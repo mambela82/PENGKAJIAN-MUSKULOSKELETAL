@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MS-CHECK V.9 - 11 Halaman Lengkap</title>
+    <style>
+        :root { --blue: #2c3e50; --med: #3498db; --red: #e74c3c; --green: #27ae60; --gray: #95a5a6; }
+        body { font-family: 'Segoe UI', sans-serif; background: #dcdde1; margin: 0; padding: 10px; display: flex; justify-content: center; }
+        .card { width: 100%; max-width: 500px; background: white; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); overflow: hidden; }
+        .header { background: var(--blue); color: white; padding: 15px; text-align: center; border-bottom: 4px solid var(--med); }
+        .page { display: none; padding: 20px; min-height: 550px; animation: fadeIn 0.3s; }
+        .active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .section-title { color: var(--blue); border-left: 5px solid var(--med); padding-left: 10px; margin-bottom: 15px; font-weight: bold; text-transform: uppercase; font-size: 14px; }
+        .form-group { margin-bottom: 12px; }
+        label { display: block; font-size: 12px; font-weight: bold; color: #333; margin-bottom: 4px; }
+        input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+        
+        .nav-footer { padding: 15px; background: #f9f9f9; display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #eee; }
+        .btn { padding: 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; flex: 1; text-align: center; font-size: 13px; }
+        .btn-next { background: var(--med); color: white; }
+        .btn-prev { background: var(--gray); color: white; }
+        .btn-save { background: var(--green); color: white; width: 100%; display: block; margin-top: 10px; font-size: 16px; }
+        
+        .hint { font-size: 11px; color: #7f8c8d; font-style: italic; line-height: 1.4; }
+        .muscle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+        .alert { background: #fff3f3; color: var(--red); padding: 12px; border-radius: 8px; border: 1px solid var(--red); margin-top: 10px; font-weight: bold; font-size: 12px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="header"><h3 style="margin:0;">MS-CHECK V.9 (11 HAL)</h3></div>
+
+    <div id="p1" class="page active">
+        <div class="section-title">Halaman 1: Akses</div>
+        <div class="form-group"><label>Nama Perawat</label><input type="text" id="nurse" placeholder="Nama Lengkap"></div>
+        <div class="form-group"><label>PIN Akses</label><input type="password" id="pin" placeholder="1234"></div>
+        <button class="btn btn-next" style="width:100%" onclick="login()">MASUK</button>
+        <button class="btn" style="width:100%; margin-top:10px; background:var(--blue); color:white;" onclick="go(11)">DATABASE RIWAYAT</button>
+    </div>
+
+    <div id="p2" class="page">
+        <div class="section-title">Halaman 2: Identitas</div>
+        <div class="form-group"><label>Nama Pasien</label><input type="text" id="pasien"></div>
+        <div class="form-group"><label>No. RM</label><input type="text" id="rm"></div>
+        <div class="form-group"><label>Tanggal Lahir</label><input type="date" id="tgl_lahir" onchange="hitungUmur()"></div>
+        <div class="form-group"><label>Umur</label><input type="text" id="umur" readonly style="background:#f0f0f0;"></div>
+        <div class="nav-footer"><button class="btn btn-prev" onclick="go(1)">KEMBALI</button><button class="btn btn-next" onclick="go(3)">LANJUT</button></div>
+    </div>
+
+    <div id="p3" class="page">
+        <div class="section-title">Halaman 3: Lokasi Trauma</div>
+        <div style="text-align:center; background:#f9f9f9; padding:10px; border-radius:8px; border:1px solid #ddd;">
+            <svg viewBox="0 0 200 200" width="150" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="20" r="12" fill="none" stroke="black" stroke-width="2"/>
+                <path d="M100 32 L100 100 M70 50 L130 50 M100 100 L80 160 M100 100 L120 160" stroke="black" stroke-width="2"/>
+            </svg>
+            <p class="hint">Anterior / Posterior Reference</p>
+        </div>
+        <div class="form-group"><label>Lokasi Spesifik</label><input type="text" id="lokasi" placeholder="Contoh: Antebrachii Dextra"></div>
+        <div class="form-group"><label>Mekanisme Trauma</label><textarea id="mekanisme" rows="2"></textarea></div>
+        <div class="nav-footer"><button class="btn btn-prev" onclick="go(2)">KEMBALI</button><button class="btn btn-next" onclick="go(4)">LANJUT</button></div>
+    </div>
+
+    <div id="p4" class="page">
+        <div class="section-title">Halaman 4: Vital Sign (1)</div>
+        <div class="form-group"><label>Tekanan Darah (mmHg)</label><input type="text" id="td" placeholder="120/80"></div>
+        <div class="form-group"><label>Nadi (x/mnt)</label><input type="number" id="nadi"></div>
+        <div class="form-group"><label>Suhu (°C)</label><input type="number" step="0.1" id="suhu"></div>
+        <div class="nav-footer"><button class="btn btn-prev" onclick="go(3)">KEMBALI</button><button class="btn btn-next" onclick="go(5)">LANJUT</button></div>
+    </div>
+
+    <div id="p5" class="page">
+        <div class="section-title">Halaman 5: Vital Sign (2)</div>
+        <div class="form-group"><label>SPO2 (%)</label><input type="number" id="spo2"></div>
+        <div class="form-group">
+            <label>CRT</label>
+            <select id="crt"><option value="Normal (< 2 dtk)">Normal (< 2 dtk)</option><option value="Lambat (> 2 dtk)">Lambat (> 2 dtk)</option></select>
+        </div>
+        <div class="form-group"><label>Estimasi Perdarahan (cc)</label><input type="number" id="bleeding" value="0"></div>
+        <div class="nav-footer"><button class="btn btn-prev" onclick="go(4)">KEMBALI</button><button class="btn btn-next" onclick="go(6)">LANJUT</button></div>
+    </div>
+
+    <div id="p6" class="page">
+        <div class="section-title">Halaman 6: Nyeri (PQRST)</div>
+        <div class="form-group"><label>P (Provokes)</label><input type="text" id="p_p"></div>
+        <div class="form-group"><label>Q (Quality)</label><input type="text" id="p_q"></div>
+        <div class="form-group"><label>R (Radiates)</label><input type="text" id="p_r"></div>
+        <div class="form-group"><label>S (Severity/Skala 0-10)</label><input type="number" id="p_s" min="0" max="10"></div>
+        <div class="form-group"><label>T (Time)</label><input type="text" id="p_t"></div>
+        <div class="nav-footer"><button class="btn btn-prev" onclick="go(5)">KEMBALI</button><button class="btn btn-next" onclick="go(7)">LANJUT</button></div>
+    </div>
+
+    <div id="p7" class="page">
+        <div class="section-title">Halaman 7: Kekuatan Otot</div>
+        <p class="hint">Skala 0-5: (5:Normal, 3:Lawan Gravitasi, 0:Paralisis Total)</p>
+        <div class="muscle-grid">
+            <div class="form-group"><label>Ekstremitas Atas Kanan</label><input type="number" id="m_ak" min="0" max="5" value="5"></div>
+            <div class="form-group"><label>Ekstremitas Atas Kiri</label><input type="number" id="m_aki" min="0" max="5" value="5"></div>
+            <div class="form-group"><label>Ekstremitas Bawah Kanan</label><input type="number" id="m_bk" min="0" max="5" value="5"></div>
+            <div class="form-group"><label>Ekstremitas Bawah Kiri</label><input type="number" id="m_bki" min="0" max="5" value="5"></div>
+        </div>
+        <div class="nav-footer"><button class="btn btn-prev" onclick="go(6)">KEMBALI</button><button class="btn btn-next" onclick="go(8)">LANJUT</button></div>
+    </div>
+
+    <div id="p8" class="page">
+        <div class="section-title">Halaman 8: ROM (Gerak Sendi)</div>
+        <div class="form-group">
+            <label>Kemampuan Gerak Sendi</label>
+            <select id="rom">
+                <option value="Aktif (Bebas)">Aktif (Bebas)</option>
+                <option value="Pasif (Terbatas)">Pasif (Terbatas)</option>
+                <option value="Tidak dapat bergerak">Tidak dapat bergerak</option>
+            </select>
+        </div>
+        <div class="form-group"><label>Keterangan ROM</label><textarea id="rom_desc" placeholder="Misal: Nyeri saat fleksi lutut..."></textarea></div>
+        <div class="nav-footer"><button class="btn btn-prev" onclick="go(7)">KEMBALI</button><button class="btn btn-next" onclick="go(9)">LANJUT</button></div>
+    </div>
+
+    <div id="p9" class="page">
+        <div class="section-title">Halaman 9: Skrining 6P</div>
+        <div id="checks">
+            <label style="display:block; margin-bottom:10px;"><input type="checkbox" class="kp"> Pain (Nyeri Hebat)</label>
+            <label style="display:block; margin-bottom:10px;"><input type="checkbox" class="kp"> Pallor (Pucat)</label>
+            <label style="display:block; margin-bottom:10px;"><input type="checkbox" class="kp"> Pulselessness (Nadi Hilang)</label>
+            <label style="display:block; margin-bottom:10px;"><input type="checkbox" class="kp"> Paresthesia (Kesemutan)</label>
+            <label style="display:block; margin-bottom:10px;"><input type="checkbox" class="kp"> Paralysis (Lumpuh)</label>
+            <label style="display:block; margin-bottom:10px;"><input type="checkbox" class="kp"> Poikilothermia (Dingin)</label>
+        </div>
+        <div class="nav-footer"><button class="btn btn-prev" onclick="go(8)">KEMBALI</button><button class="btn btn-next" onclick="go(10)">REVIEW</button></div>
+    </div>
+
+    <div id="p10" class="page">
+        <div class="section-title">Halaman 10: Summary</div>
+        <div id="summary" style="background:#f8f9fa; padding:12px; border-radius:8px; font-size:11px; line-height:1.4; border:1px solid #ddd;"></div>
+        <div id="alertBox" class="alert" style="display:none;">🚨 WARNING: Risiko Tinggi Sindrom Kompartemen/Defisit Neurovaskular!</div>
+        <button class="btn btn-save" onclick="saveData()">SIMPAN DATA PASIEN</button>
+        <div class="nav-footer" style="background:none;"><button class="btn btn-prev" onclick="go(9)">EDIT</button></div>
+    </div>
+
+    <div id="p11" class="page">
+        <div class="section-title">Halaman 11: Database</div>
+        <input type="text" id="search" placeholder="Cari Nama/RM..." onkeyup="renderHistory()" style="margin-bottom:10px;">
+        <div id="history-list" style="max-height: 400px; overflow-y: auto;"></div>
+        <div class="nav-footer"><button class="btn btn-prev" onclick="go(1)">KEMBALI</button></div>
+    </div>
+</div>
+
+<script>
+    let db = JSON.parse(localStorage.getItem('ms_check_v9')) || [];
+    let curNurse = "";
+
+    function go(n) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('p'+n).classList.add('active');
+        if(n === 10) showSummary();
+        if(n === 11) renderHistory();
+    }
+
+    function login() {
+        const pin = document.getElementById('pin').value;
+        const n = document.getElementById('nurse').value;
+        if(pin === "1234" && n !== "") { curNurse = n; go(2); }
+        else alert("PIN 1234 dan Nama wajib diisi!");
+    }
+
+    function hitungUmur() {
+        const t = new Date(document.getElementById('tgl_lahir').value);
+        const d = new Date() - t;
+        document.getElementById('umur').value = Math.floor(d / (1000*60*60*24*365.25)) + " Thn";
+    }
+
+    function showSummary() {
+        const pks = document.querySelectorAll('.kp:checked').length;
+        const s = document.getElementById('p_s').value;
+        const out = document.getElementById('summary');
+        
+        out.innerHTML = `
+            <b>Petugas:</b> ${curNurse} | <b>Pasien:</b> ${document.getElementById('pasien').value}<br>
+            <b>VS:</b> TD ${document.getElementById('td').value}, Nadi ${document.getElementById('nadi').value}, Suhu ${document.getElementById('suhu').value}, SPO2 ${document.getElementById('spo2').value}%<br>
+            <b>Otot:</b> KaAtas:${document.getElementById('m_ak').value}, KiAtas:${document.getElementById('m_aki').value}, KaBawah:${document.getElementById('m_bk').value}, KiBawah:${document.getElementById('m_bki').value}<br>
+            <b>ROM:</b> ${document.getElementById('rom').value}<br>
+            <b>Nyeri:</b> Skala ${s}/10 | <b>6P:</b> ${pks} Tanda.
+        `;
+        document.getElementById('alertBox').style.display = (pks > 0 || s >= 7) ? 'block' : 'none';
+    }
+
+    function saveData() {
+        const data = {
+            tgl: new Date().toLocaleString('id-ID'),
+            perawat: curNurse,
+            pasien: document.getElementById('pasien').value,
+            rm: document.getElementById('rm').value,
+            skala: document.getElementById('p_s').value,
+            pks: document.querySelectorAll('.kp:checked').length
+        };
+        db.push(data);
+        localStorage.setItem('ms_check_v9', JSON.stringify(db));
+        alert("Data Pasien Berhasil Disimpan!");
+        location.reload();
+    }
+
+    function renderHistory() {
+        const list = document.getElementById('history-list');
+        const q = document.getElementById('search').value.toLowerCase();
+        list.innerHTML = db.filter(d => d.pasien.toLowerCase().includes(q) || d.rm.includes(q))
+            .reverse().map(d => `
+                <div class="history-item" style="border:1px solid #ddd; padding:8px; margin-bottom:5px; border-radius:5px; font-size:11px;">
+                    <b>${d.pasien} (${d.rm})</b><br>${d.tgl}<br>Nyeri: ${d.skala} | 6P: ${d.pks} | Petugas: ${d.perawat}
+                </div>
+            `).join("");
+    }
+</script>
+</body>
+</html>
